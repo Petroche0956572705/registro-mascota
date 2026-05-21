@@ -1,0 +1,117 @@
+.pet-registration-content {
+  --background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  width: 100%;
+  padding: 16px 0;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  background: var(--ion-card-background, #ffffff);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+.header-icon-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.paw-icon {
+  font-size: 48px;
+  color: var(--ion-color-primary, #3880ff);
+  background: rgba(56, 128, 255, 0.1);
+  padding: 16px;
+  border-radius: 50%;
+  animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.input-group {
+  margin-bottom: 18px;
+}
+
+.custom-input {
+  --border-radius: 12px;
+  --border-color: #d1d5db;
+  --border-width: 1.5px;
+  --padding-start: 12px;
+  margin-top: 4px;
+  font-size: 15px;
+
+  &.ion-touched.ion-invalid {
+    --border-color: var(--ion-color-danger, #eb445a);
+  }
+
+  &.ion-valid {
+    --border-color: var(--ion-color-success, #2dd36f);
+  }
+}
+
+.error-container {
+  padding-left: 4px;
+  margin-top: 4px;
+  min-height: 18px;
+}
+
+.error-text {
+  color: var(--ion-color-danger, #eb445a);
+  font-size: 12px;
+  font-weight: 500;
+  display: block;
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-registrar {
+  --border-radius: 12px;
+  --box-shadow: 0 4px 10px rgba(56, 128, 255, 0.3);
+  font-weight: 600;
+  font-size: 16px;
+  height: 48px;
+  margin-top: 24px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    --box-shadow: 0 6px 15px rgba(56, 128, 255, 0.4);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}

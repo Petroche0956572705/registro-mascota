@@ -1,0 +1,7 @@
+{
+  "name": "registro-mascota",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
