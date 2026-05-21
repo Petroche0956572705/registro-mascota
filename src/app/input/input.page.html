@@ -1,111 +1,89 @@
 <app-header title="Registro de Mascota" defaultHref="/home"></app-header>
 
-<ion-content class="ion-padding pet-registration-content">
-  <div class="form-container">
-    <ion-card class="form-card">
-      <ion-card-header>
-        <div class="header-icon-container">
-          <ion-icon name="paw-outline" class="paw-icon"></ion-icon>
-        </div>
-        <ion-card-title class="ion-text-center">Datos de la Mascota</ion-card-title>
-        <ion-card-subtitle class="ion-text-center">Completa el formulario para registrar a tu mascota</ion-card-subtitle>
-      </ion-card-header>
+<ion-content class="ion-padding">
+  <form [formGroup]="mascotaForm" (ngSubmit)="registrar()">
+    <ion-list>
+      <!-- Nombre de la mascota -->
+      <ion-item>
+        <ion-input 
+          label="Nombre de la Mascota *" 
+          labelPlacement="floating" 
+          type="text" 
+          formControlName="nombreMascota" 
+          placeholder="Ej. Bobby">
+        </ion-input>
+      </ion-item>
+      <div class="error-container" *ngIf="mascotaForm.get('nombreMascota')?.invalid && (mascotaForm.get('nombreMascota')?.dirty || mascotaForm.get('nombreMascota')?.touched)">
+        <small class="error-text" *ngIf="mascotaForm.get('nombreMascota')?.errors?.['required']">
+          El nombre de la mascota es obligatorio.
+        </small>
+      </div>
 
-      <ion-card-content>
-        <form [formGroup]="mascotaForm" (ngSubmit)="registrar()">
-          
-          <!-- Nombre de la mascota -->
-          <div class="input-group">
-            <ion-input 
-              label="Nombre de la Mascota *" 
-              labelPlacement="stacked" 
-              fill="outline" 
-              type="text" 
-              formControlName="nombreMascota" 
-              placeholder="Ej. Bobby"
-              class="custom-input">
-            </ion-input>
-            <div class="error-container" *ngIf="mascotaForm.get('nombreMascota')?.invalid && (mascotaForm.get('nombreMascota')?.dirty || mascotaForm.get('nombreMascota')?.touched)">
-              <small class="error-text" *ngIf="mascotaForm.get('nombreMascota')?.errors?.['required']">
-                El nombre de la mascota es obligatorio.
-              </small>
-            </div>
-          </div>
+      <!-- Tipo de mascota -->
+      <ion-item>
+        <ion-select 
+          label="Tipo de Mascota *" 
+          labelPlacement="floating" 
+          formControlName="tipoMascota" 
+          placeholder="Selecciona">
+          <ion-select-option *ngFor="let tipo of tiposMascota" [value]="tipo">
+            {{ tipo }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+      <div class="error-container" *ngIf="mascotaForm.get('tipoMascota')?.invalid && (mascotaForm.get('tipoMascota')?.dirty || mascotaForm.get('tipoMascota')?.touched)">
+        <small class="error-text" *ngIf="mascotaForm.get('tipoMascota')?.errors?.['required']">
+          Debes seleccionar un tipo de mascota.
+        </small>
+      </div>
 
-          <!-- Tipo de mascota -->
-          <div class="input-group">
-            <ion-select 
-              label="Tipo de Mascota *" 
-              labelPlacement="stacked" 
-              fill="outline" 
-              formControlName="tipoMascota" 
-              placeholder="Selecciona el tipo"
-              class="custom-input">
-              <ion-select-option *ngFor="let tipo of tiposMascota" [value]="tipo">
-                {{ tipo }}
-              </ion-select-option>
-            </ion-select>
-            <div class="error-container" *ngIf="mascotaForm.get('tipoMascota')?.invalid && (mascotaForm.get('tipoMascota')?.dirty || mascotaForm.get('tipoMascota')?.touched)">
-              <small class="error-text" *ngIf="mascotaForm.get('tipoMascota')?.errors?.['required']">
-                Debes seleccionar un tipo de mascota.
-              </small>
-            </div>
-          </div>
+      <!-- Edad -->
+      <ion-item>
+        <ion-input 
+          label="Edad (en años) *" 
+          labelPlacement="floating" 
+          type="number" 
+          formControlName="edad" 
+          placeholder="Ej. 2">
+        </ion-input>
+      </ion-item>
+      <div class="error-container" *ngIf="mascotaForm.get('edad')?.invalid && (mascotaForm.get('edad')?.dirty || mascotaForm.get('edad')?.touched)">
+        <small class="error-text" *ngIf="mascotaForm.get('edad')?.errors?.['required']">
+          La edad es obligatoria.
+        </small>
+        <small class="error-text" *ngIf="mascotaForm.get('edad')?.errors?.['min']">
+          La edad debe ser mayor o igual a 1.
+        </small>
+      </div>
 
-          <!-- Edad -->
-          <div class="input-group">
-            <ion-input 
-              label="Edad (en años) *" 
-              labelPlacement="stacked" 
-              fill="outline" 
-              type="number" 
-              formControlName="edad" 
-              placeholder="Mínimo 1"
-              class="custom-input">
-            </ion-input>
-            <div class="error-container" *ngIf="mascotaForm.get('edad')?.invalid && (mascotaForm.get('edad')?.dirty || mascotaForm.get('edad')?.touched)">
-              <small class="error-text" *ngIf="mascotaForm.get('edad')?.errors?.['required']">
-                La edad es obligatoria.
-              </small>
-              <small class="error-text" *ngIf="mascotaForm.get('edad')?.errors?.['min']">
-                La edad debe ser mayor o igual a 1.
-              </small>
-            </div>
-          </div>
+      <!-- Nombre del propietario -->
+      <ion-item>
+        <ion-input 
+          label="Nombre del Propietario *" 
+          labelPlacement="floating" 
+          type="text" 
+          formControlName="nombrePropietario" 
+          placeholder="Ej. Juan Pérez">
+        </ion-input>
+      </ion-item>
+      <div class="error-container" *ngIf="mascotaForm.get('nombrePropietario')?.invalid && (mascotaForm.get('nombrePropietario')?.dirty || mascotaForm.get('nombrePropietario')?.touched)">
+        <small class="error-text" *ngIf="mascotaForm.get('nombrePropietario')?.errors?.['required']">
+          El nombre del propietario es obligatorio.
+        </small>
+        <small class="error-text" *ngIf="mascotaForm.get('nombrePropietario')?.errors?.['minlength']">
+          El nombre del propietario debe tener mínimo 5 caracteres.
+        </small>
+      </div>
+    </ion-list>
 
-          <!-- Nombre del propietario -->
-          <div class="input-group">
-            <ion-input 
-              label="Nombre del Propietario *" 
-              labelPlacement="stacked" 
-              fill="outline" 
-              type="text" 
-              formControlName="nombrePropietario" 
-              placeholder="Ej. Juan Pérez"
-              class="custom-input">
-            </ion-input>
-            <div class="error-container" *ngIf="mascotaForm.get('nombrePropietario')?.invalid && (mascotaForm.get('nombrePropietario')?.dirty || mascotaForm.get('nombrePropietario')?.touched)">
-              <small class="error-text" *ngIf="mascotaForm.get('nombrePropietario')?.errors?.['required']">
-                El nombre del propietario es obligatorio.
-              </small>
-              <small class="error-text" *ngIf="mascotaForm.get('nombrePropietario')?.errors?.['minlength']">
-                El nombre del propietario debe tener mínimo 5 caracteres.
-              </small>
-            </div>
-          </div>
-
-          <!-- Botón de Registro -->
-          <ion-button 
-            expand="block" 
-            type="submit" 
-            [disabled]="!mascotaForm.valid" 
-            class="btn-registrar ion-margin-top">
-            <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
-            Registrar Mascota
-          </ion-button>
-
-        </form>
-      </ion-card-content>
-    </ion-card>
-  </div>
+    <!-- Botón de Registro -->
+    <div class="ion-padding-vertical">
+      <ion-button 
+        expand="block" 
+        type="submit" 
+        [disabled]="!mascotaForm.valid">
+        Registrar
+      </ion-button>
+    </div>
+  </form>
 </ion-content>

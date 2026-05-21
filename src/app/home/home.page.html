@@ -1,29 +1,11 @@
-<app-header title="Gestión de Mascotas"></app-header>
+<app-header title="Inicio" [showBackButton]="false"></app-header>
 
-<ion-content [fullscreen]="true" class="home-content">
-  <div class="welcome-container">
-    <ion-card class="welcome-card">
-      <div class="hero-image-container">
-        <ion-icon name="heart-outline" class="hero-icon"></ion-icon>
-      </div>
-      <ion-card-header>
-        <ion-card-title class="ion-text-center">¡Bienvenido!</ion-card-title>
-        <ion-card-subtitle class="ion-text-center">Sistema de Control de Mascotas</ion-card-subtitle>
-      </ion-card-header>
+<ion-content class="ion-padding">
 
-      <ion-card-content>
-        <p class="intro-text ion-text-center">
-          Registra y gestiona los datos de tus mascotas de forma fácil y rápida con nuestra plataforma digital.
-        </p>
-
-        <ion-button 
-          expand="block" 
-          routerLink="/input" 
-          class="btn-start ion-margin-top">
-          <ion-icon name="add-circle-outline" slot="start"></ion-icon>
-          Registrar Nueva Mascota
-        </ion-button>
-      </ion-card-content>
-    </ion-card>
-  </div>
+  <ion-list class="ion-margin-top">
+    <ion-item button routerLink="/input" detail="true">
+      <ion-icon name="paw-outline" slot="start"></ion-icon>
+      <ion-label>Formulario de Registro</ion-label>
+    </ion-item>
+  </ion-list>
 </ion-content>

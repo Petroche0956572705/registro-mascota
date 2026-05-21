@@ -10,7 +10,7 @@ import { AlertController } from '@ionic/angular';
 })
 export class InputPage implements OnInit {
   mascotaForm!: FormGroup;
-  tiposMascota: string[] = ['Perro', 'Gato', 'Ave', 'Reptil', 'Otro'];
+  tiposMascota: string[] = ['Perro', 'Gato'];
 
   constructor(
     private fb: FormBuilder,
